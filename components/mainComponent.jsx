@@ -9,7 +9,7 @@ import bgRemoved from "../picures/bg-removed.png";
 
 function Main1() {
     const backendUrl = import.meta.env.VITE_BACKEND_URL;
-
+ const [beginGame, setBeginGame] = useState(false);
     const [gameDataLoading, setGameDataLoading] = useState(false);
     const [backendResponse,setBackendResponse]=useState({
         error:"",
@@ -211,6 +211,7 @@ async function storeGameData(e){
 }
     function gameStart(){
         setStartGame(true)
+        setBeginGame(true)
     }
 
     const loadingStyle =
@@ -241,7 +242,7 @@ if (backendResponse.success) {
 }
 
 if(startGame){
-    return <Game data={gameData} />
+    return <Game data={gameData} beginGame={beginGame} setBeginGame={setBeginGame} />
 }
 
     return (

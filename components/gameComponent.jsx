@@ -1,12 +1,17 @@
 import mtnRank from "../picures/Park Central Taxi Rank Market Vista.png";
 import Rethabile from "../picures/this-one-output.png"
+import backgroundSound from "../sound/background-music.mp3"
+import winSound from "../sound/win-song.mp3"
 
-import { useState, useEffect } from "react";
+import { useState, useEffect,useRef } from "react";
 
-function Game(data) {
+function Game({data,beginGame, setBeginGame}) {
     const backendUrl = import.meta.env.VITE_BACKEND_URL;
+    const backgroundAudio = useRef(new Audio(backgroundSound));
+    const winAudio = useRef(new Audio(winSound));
 
-    const [beginGame, setBeginGame] = useState(false);
+
+   
     const [timeLeft, setTimeLeft] = useState(60);
     const [isLevelComlete,setIsLevelComplete]=useState(false)
     const [level,setLevel]=useState(4)
@@ -54,6 +59,30 @@ function Game(data) {
         };
 
     }, [timeLeft, beginGame]);
+
+
+useEffect(() => {
+    const audio = backgroundAudio.current;
+
+    if (!beginGame || isLevelComlete) {
+        audio.pause();
+    }
+
+    return () => {
+       audio.pause();
+    };
+}, [beginGame, isLevelComlete]);
+
+
+function playBackgroundMusic() {
+    backgroundAudio.current.loop = true;
+    backgroundAudio.current.currentTime = 0;
+    backgroundAudio.current.play().catch(error => {
+        console.log("Background audio could not play:", error);
+    });
+}
+
+
 function restartGame() {
     setTimeLeft(60);
     setIsLevelComplete(false);
@@ -62,12 +91,14 @@ function restartGame() {
         success: ""
     });
     setBeginGame(true);
+    playBackgroundMusic();
 }
 
 
 
     function start() {
         setBeginGame(true);
+        playBackgroundMusic();
     }
  async function handleImageClick(e) {
     if(isLevelComlete){
@@ -109,6 +140,8 @@ function restartGame() {
                 error:""
             })
         setIsLevelComplete(true)
+           winAudio.current.currentTime = 0;
+    winAudio.current.play();
             return
         }
 
