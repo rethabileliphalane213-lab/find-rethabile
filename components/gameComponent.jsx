@@ -8,6 +8,7 @@ import { useState, useEffect,useRef } from "react";
 function Game({data,beginGame, setBeginGame}) {
     const backendUrl = import.meta.env.VITE_BACKEND_URL;
     const backgroundAudio = useRef(new Audio(backgroundSound));
+    backgroundAudio.current.volume=0.5
     const winAudio = useRef(new Audio(winSound));
 
 
@@ -20,7 +21,7 @@ function Game({data,beginGame, setBeginGame}) {
         success:"" 
     })
 
-    const levelData=data.data.filter(d=>d.level===level)
+   const levelData = data.filter(d => Number(d.level) === level)
     
  useEffect(() => {
 
@@ -61,15 +62,21 @@ function Game({data,beginGame, setBeginGame}) {
     }, [timeLeft, beginGame]);
 
 
+
 useEffect(() => {
     const audio = backgroundAudio.current;
 
-    if (!beginGame || isLevelComlete) {
+    if (beginGame && !isLevelComlete) {
+        audio.loop = true;
+        audio.play().catch(error => {
+            console.log("Background audio could not play:", error);
+        });
+    } else {
         audio.pause();
     }
 
     return () => {
-       audio.pause();
+        audio.pause();
     };
 }, [beginGame, isLevelComlete]);
 

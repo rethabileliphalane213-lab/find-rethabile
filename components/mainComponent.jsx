@@ -95,7 +95,7 @@ function Main1() {
 
         getGameData();
 
-    }, [])
+    }, [backendUrl])
     function loghandleChange(event){
 
     setLogger({
