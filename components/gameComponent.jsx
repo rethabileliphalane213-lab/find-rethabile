@@ -1,21 +1,24 @@
 import mtnRank from "../picures/Park Central Taxi Rank Market Vista.png";
 import Rethabile from "../picures/this-one-output.png"
-import backgroundSound from "../sound/background-music.mp3"
+import backgroundSound from "../sound/bg-sound-01.mp3"
 import winSound from "../sound/win-song.mp3"
+import loseSound from "../sound/lose-sound.mp3"
 
 import { useState, useEffect,useRef } from "react";
 
 function Game({data,beginGame, setBeginGame}) {
     const backendUrl = import.meta.env.VITE_BACKEND_URL;
     const backgroundAudio = useRef(new Audio(backgroundSound));
-    backgroundAudio.current.volume=0.5
+    backgroundAudio.current.volume=0.15
     const winAudio = useRef(new Audio(winSound));
+    const loseAudio=useRef(new Audio(loseSound));
 
 
    
     const [timeLeft, setTimeLeft] = useState(60);
     const [isLevelComlete,setIsLevelComplete]=useState(false)
-    const [level,setLevel]=useState(4)
+    const [levelLost,setLevelLost]=useState(false)
+    const [level,setLevel]=useState(1)
     const [notification,setNotification]=useState({
         error:"",
         success:"" 
@@ -23,9 +26,9 @@ function Game({data,beginGame, setBeginGame}) {
 
    const levelData = data.filter(d => Number(d.level) === level)
     
- useEffect(() => {
-
-    if (!notification.error && notification.success) {
+ 
+useEffect(() => {
+    if (!notification.error && !notification.success) {
         return;
     }
 
@@ -34,39 +37,50 @@ function Game({data,beginGame, setBeginGame}) {
             error: "",
             success: ""
         });
-        setIsLevelComplete(false)
     }, 2000);
 
-    return () => {
-        clearTimeout(timer);
-    };
+    return () => clearTimeout(timer);
 
 }, [notification]);
-    useEffect(() => {
-        if (!beginGame) {
-            return;
-        }
 
-        if (timeLeft <= 0) {
-            return;
-        }
 
-        const timer = setInterval(() => {
-            setTimeLeft(timeLeft - 1);
-        }, 1000);
+    
+useEffect(() => {
+    if (!beginGame || levelLost || isLevelComlete) {
+        return;
+    }
 
-        return () => {
-            clearInterval(timer);
-        };
+    if (timeLeft <= 0) {
+        setLevelLost(true);
 
-    }, [timeLeft, beginGame]);
+        const audio = loseAudio.current;
+        audio.currentTime = 0;
+        audio.play().catch(error => {
+            console.log("Lose audio could not play:", error);
+        });
+
+        return;
+    }
+
+    const timer = setInterval(() => {
+        setTimeLeft(prev => prev - 1);
+    }, 1000);
+
+    return () => {
+        clearInterval(timer);
+    };
+
+}, [timeLeft, beginGame, levelLost, isLevelComlete]);
+
+
 
 
 
 useEffect(() => {
     const audio = backgroundAudio.current;
 
-    if (beginGame && !isLevelComlete) {
+   if (beginGame && !isLevelComlete && !levelLost) {
+
         audio.loop = true;
         audio.play().catch(error => {
             console.log("Background audio could not play:", error);
@@ -78,12 +92,12 @@ useEffect(() => {
     return () => {
         audio.pause();
     };
-}, [beginGame, isLevelComlete]);
+}, [beginGame, isLevelComlete, levelLost]);
 
 
 function playBackgroundMusic() {
     backgroundAudio.current.loop = true;
-    backgroundAudio.current.currentTime = 0;
+    backgroundAudio.current.currentTime = 2;
     backgroundAudio.current.play().catch(error => {
         console.log("Background audio could not play:", error);
     });
@@ -91,6 +105,9 @@ function playBackgroundMusic() {
 
 
 function restartGame() {
+    winAudio.current.pause();
+    winAudio.current.currentTime = 0;
+setLevel(level+1)
     setTimeLeft(60);
     setIsLevelComplete(false);
     setNotification({
@@ -149,6 +166,10 @@ function restartGame() {
         setIsLevelComplete(true)
            winAudio.current.currentTime = 0;
     winAudio.current.play();
+    setTimeout(() => {
+    winAudio.current.pause();
+    winAudio.current.currentTime = 0;
+}, 9999);
             return
         }
 
@@ -159,10 +180,12 @@ function restartGame() {
     console.log("X coordinate:", xPercentage);
     console.log("Y coordinate:", yPercentage);
 }
-let gameNotificaction
+
+let gameNotificaction;
+
 if (notification.error) {
     gameNotificaction = (
-        <h3 className="text-xl font-bold text-red-600">
+        <h3 className="font-semibold text-red-600">
             {notification.error}
         </h3>
     );
@@ -170,11 +193,12 @@ if (notification.error) {
 
 if (notification.success) {
     gameNotificaction = (
-        <h2 className="text-xl font-bold text-green-600">
+        <h3 className="font-semibold text-green-600">
             {notification.success}
-        </h2>
+        </h3>
     );
 }
+
 
 
    return (
@@ -217,12 +241,14 @@ if (notification.success) {
         {/* Full Width Image */}
     
 {gameNotificaction && (
-    <div className="fixed inset-0 z-50 flex items-center justify-center pointer-events-none">
-        <div className="rounded-xl bg-white px-10 py-6 text-center shadow-2xl">
+    <div className="fixed left-1/2 top-24 z-40 -translate-x-1/2">
+        <div className="rounded-lg bg-white px-6 py-3 text-center shadow-xl">
             {gameNotificaction}
         </div>
     </div>
 )}
+
+
 <div className={isLevelComlete?"relative w-screen bg-black" :"relative w-screen"}  onClick={handleImageClick}>
   <img
     src={mtnRank}
@@ -253,25 +279,54 @@ if (notification.success) {
 </div>
 
 
+
 {isLevelComlete && (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black text-white">
-        <h1 className="text-4xl font-extrabold text-green-500">
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/95 text-white">
+        <h1 className="text-5xl font-extrabold text-green-500">
             Level Complete!
         </h1>
 
         <p className="mt-4 text-lg text-gray-300">
-            Rethabile has another chance. Are you ready?
+            You found Rethabile!
         </p>
 
         <button
             onClick={restartGame}
             className="mt-8 rounded-lg bg-green-600 px-8 py-3 font-bold text-white transition hover:bg-green-700"
         >
-            Next Chance
+            Next Level
         </button>
     </div>
 )}
 
+
+{levelLost && (
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/95 text-white">
+
+        <h1 className="text-5xl font-extrabold text-red-500">
+            Game Over!
+        </h1>
+
+        <p className="mt-4 text-lg text-gray-300">
+            Time's up! You couldn't find Rethabile.
+        </p>
+
+        <button
+           
+onClick={() => {
+    loseAudio.current.pause();
+    loseAudio.current.currentTime = 0;
+
+    setTimeLeft(60);
+    setLevelLost(false);
+    setBeginGame(true);
+}}
+            className="mt-8 rounded-lg bg-red-600 px-8 py-3 font-bold text-white transition hover:bg-red-700"
+        >
+            Try Again
+        </button>
+    </div>
+)}
 
     </div>
 );
