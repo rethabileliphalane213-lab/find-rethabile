@@ -250,33 +250,39 @@ if (notification.success) {
 
 
 
-<div  className="relative w-full" onClick={handleImageClick}>
-  <img
-    src={mtnRank}
-    
-    alt="Johannesburg MTN Rank"
-    loading="eager"
-    className="block h-auto w-full"
-  />
+{/* Scrollable game area */}
+<div className="w-full overflow-auto">
+    <div
+        className="relative w-[200vw] md:w-full"
+        onClick={handleImageClick}
+    >
+        {/* Background image */}
+        <img
+            src={mtnRank}
+            alt="Johannesburg MTN Rank"
+            loading="eager"
+            className="block h-auto w-full"
+        />
 
-  <img
-    src={Rethabile}
-    alt="Rethabile"
-    className="absolute"
-   
-    style={{
-      left: `${levelData[0].x_cordinates}%`,
-      top: `${levelData[0].y_cordinates}%`,
-      width: `${levelData[0].width}%`,
-      filter: `
-        brightness(0.82)
-        contrast(1.12)
-        saturate(0.78)
-        sepia(0.12)
-      `, 
-      opacity: 0.96,
-    }}
-  />
+        {/* Rethabile */}
+        <img
+            src={Rethabile}
+            alt="Rethabile"
+            className="absolute"
+            style={{
+                left: `${levelData[0].x_cordinates}%`,
+                top: `${levelData[0].y_cordinates}%`,
+                width: `${levelData[0].width}%`,
+                filter: `
+                    brightness(0.82)
+                    contrast(1.12)
+                    saturate(0.78)
+                    sepia(0.12)
+                `,
+                opacity: 0.96,
+            }}
+        />
+    </div>
 </div>
 
 
