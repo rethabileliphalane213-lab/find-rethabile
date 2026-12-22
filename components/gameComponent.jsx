@@ -203,7 +203,7 @@ if (notification.success) {
 
    return (
     
-    <div className="flex h-dvh w-screen flex-col overflow-hidden bg-black">
+    <div className="min-h-screen w-full bg-black overflow-x-hidden">
 
         <div className="left-0 top-0 z-20 flex w-full items-center justify-between bg-white px-5 py-3 shadow-md">
             <div>
@@ -250,14 +250,13 @@ if (notification.success) {
 
 
 
-<div className="relative min-h-0 w-full flex-1 overflow-hidden" onClick={handleImageClick}>
-
+<div  className="relative w-full" onClick={handleImageClick}>
   <img
     src={mtnRank}
     
     alt="Johannesburg MTN Rank"
     loading="eager"
-    className="block h-full w-full object-cover"
+    className="block h-auto w-full"
   />
 
   <img
