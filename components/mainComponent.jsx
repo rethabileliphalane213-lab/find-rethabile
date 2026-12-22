@@ -247,116 +247,233 @@ if(startGame){
 
     return (
         <div className="min-h-screen bg-white text-slate-800">
-            <header className="relative overflow-hidden border-b-4 border-yellow-400 bg-green-800 text-white">
-    {element}
+            <header className="border-b border-green-100 bg-white">
+                {element}
+                <div className="px-6 py-14 text-center lg:px-12">
+                    <p className="mb-3 text-sm font-bold uppercase tracking-[0.3em] text-green-600"> Hidden Character Game </p>
+                    <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl"> Where's{" "}
+                        <span className="text-green-600"> Rethabile?</span>
+                    </h1>
+                    <button className="flex min-h-12 min-w-44 items-center justify-center rounded-xl bg-yellow-600 px-8 py-3 font-bold text-white shadow-lg" disabled={gameDataLoading} onClick={() => {setActiveModal(isAdmin ? "addStage" : "admin"); }}>  {isAdmin ? "Add new Level" : "Become Admin"}</button>
 
-    {/* Top navigation */}
-    <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
-        <div className="text-lg font-black tracking-wide">
-            🎮 WHERE'S RETHABILE?
-        </div>
+{activeModal === "admin" && (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+{element}
+        <div className="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
 
-        <button
-            disabled={gameDataLoading}
-            onClick={() => {
-                setActiveModal(isAdmin ? "addStage" : "admin");
-            }}
-            className="rounded-lg border-2 border-yellow-400 bg-yellow-400 px-4 py-2 text-sm font-bold text-green-950 transition hover:bg-yellow-300"
-        >
-            {isAdmin ? "+ Add Level" : "Admin"}
-        </button>
-    </nav>
-
-    {/* Hero */}
-    <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-14 pt-8 sm:px-8 lg:grid-cols-2 lg:py-16">
-
-        <div className="text-center lg:text-left">
-            <span className="inline-block rounded-full border border-green-300 bg-green-700 px-4 py-2 text-xs font-bold uppercase tracking-widest text-green-100">
-                The Hidden Character Challenge
-            </span>
-
-            <h1 className="mt-6 text-5xl font-black leading-tight sm:text-6xl">
-                WHERE'S
-                <span className="block text-yellow-400">
-                    RETHABILE?
-                </span>
-            </h1>
-
-            <p className="mx-auto mt-5 max-w-lg text-base leading-7 text-green-100 sm:text-lg lg:mx-0">
-                A busy street. Hundreds of details. One hidden character.
-                Can you find Rethabile before the clock runs out?
-            </p>
-
-            <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
-                <span className="rounded-lg bg-green-700 px-4 py-2 text-sm font-bold text-white">
-                    ⏱ 60 SECONDS
-                </span>
-
-                <span className="rounded-lg bg-green-700 px-4 py-2 text-sm font-bold text-white">
-                    🔎 FIND THE TARGET
-                </span>
-            </div>
-
+            
             <button
-                disabled={gameDataLoading || !gameData || gameData.length === 0}
-                onClick={gameStart}
-                className={`mt-9 w-full rounded-xl border-b-4 border-yellow-700 bg-yellow-400 px-10 py-4 text-lg font-black uppercase tracking-wide text-green-950 shadow-xl transition hover:-translate-y-1 hover:bg-yellow-300 active:translate-y-0 sm:w-auto ${
-                    gameDataLoading || !gameData || gameData.length === 0
-                        ? "cursor-not-allowed opacity-60"
-                        : ""
-                }`}
+                onClick={() => setActiveModal(null)}
+                className="absolute right-4 top-4"
             >
-                {gameDataLoading
-                    ? loadingStyle
-                    : gameData && gameData.length > 0
-                        ? "▶ Start Playing"
-                        : "Game Unavailable"}
+                ✕
             </button>
 
-            <p className="mt-3 text-xs text-green-200">
-                {gameDataLoading
-                    ? "Preparing the game..."
-                    : gameData && gameData.length > 0
-                        ? `${gameData.length} levels available. Are you ready?`
-                        : "Game levels are currently unavailable."}
-            </p>
+            <form
+                                onSubmit={handleLogin}
+                                className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/50 sm:p-9"
+                            >
+            
+                                <div>
+                                    <h2 className="text-xl font-bold text-slate-900">
+                                        Admin Credentials
+                                    </h2>
+            
+                                    <p className="mt-1 text-sm text-slate-500">
+                                        Enter Admin credentials below.
+                                    </p>
+                                </div>
+            
+                                {/* Notifications */}
+                                {element && element}
+            
+                                {/* Email */}
+                                <div>
+                                    <label
+                                        htmlFor="email"
+                                        className="mb-2 block text-sm font-semibold text-slate-700"
+                                    >
+                                        Email address
+                                    </label>
+            
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        id="email"
+                                        onChange={loghandleChange}
+                                        required
+                                        placeholder="you@example.com"
+                                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-cyan-500 focus:bg-white focus:ring-4 focus:ring-cyan-500/10"
+                                    />
+                                </div>
+            
+                                {/* Password */}
+                                <div>
+                                    <label
+                                        htmlFor="password"
+                                        className="mb-2 block text-sm font-semibold text-slate-700"
+                                    >
+                                        Password
+                                    </label>
+            
+                                    <input
+                                        type="password"
+                                        name="password"
+                                        id="password"
+                                        onChange={loghandleChange}
+                                        required
+                                        placeholder="Enter your password"
+                                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-cyan-500 focus:bg-white focus:ring-4 focus:ring-cyan-500/10"
+                                    />
+                                </div>
+            
+                               
+            
+                                {/* Submit */}
+                                <button
+                                    type="submit"
+                                    className="w-full rounded-xl bg-cyan-700 px-6 py-3.5 font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-cyan-800 hover:shadow-md focus:outline-none focus:ring-4 focus:ring-cyan-500/20"
+                                >
+                                   Become Admin
+                                </button>
+            
+                              
+                            </form>
+
         </div>
 
-        {/* Character preview */}
-        <div className="rounded-3xl border-4 border-yellow-400 bg-green-700 p-4 shadow-2xl sm:p-6">
-            <div className="mb-4 flex items-center justify-between">
-                <h2 className="font-black uppercase tracking-wide text-yellow-300">
-                    Know Your Target
-                </h2>
-                <span className="text-xl">🎯</span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-                <div className="flex min-h-52 items-center justify-center rounded-2xl bg-white p-3 sm:min-h-64">
-                    <img
-                        src={thisOneOutput}
-                        alt="Rethabile reference"
-                        loading="eager"
-                        className="max-h-64 w-full object-contain"
-                    />
-                </div>
-
-                <div className="flex min-h-52 items-center justify-center rounded-2xl bg-white p-3 sm:min-h-64">
-                    <img
-                        src={bgRemoved}
-                        alt="Rethabile reference with background removed"
-                        loading="eager"
-                        className="max-h-64 w-full object-contain"
-                    />
-                </div>
-            </div>
-
-            <p className="mt-4 text-center text-sm font-semibold text-green-100">
-                Study his appearance. You'll need a good eye!
-            </p>
-        </div>
     </div>
-</header>
+)}
+
+
+{activeModal === "addStage" && (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+{element}
+        <div className="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+
+            <button
+                onClick={() => setActiveModal(null)}
+                className="absolute right-4 top-4"
+            >
+                ✕
+            </button>
+
+            <form
+                                onSubmit={storeGameData}
+                                className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/50 sm:p-9"
+                            >
+            
+                                <div>
+                                    <h2 className="text-xl font-bold text-slate-900">
+                                        Game Level Details 
+                                    </h2>
+            
+                                    <p className="mt-1 text-sm text-slate-500">
+                                        Enter Game Details below.
+                                    </p>
+                                </div>
+            
+                                {/* Notifications */}
+                                {element && element}
+            
+                                {/* Email */}
+                                <div>
+                                    <label
+                                        htmlFor="level"
+                                        className="mb-2 block text-sm font-semibold text-slate-700"
+                                    >
+                                        Level
+                                    </label>
+            
+                                    <input
+                                        type="number"
+                                        name="level"
+                                        id="level"
+                                        onChange={gameChange}
+                                        required
+                                        placeholder="3"
+                                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-cyan-500 focus:bg-white focus:ring-4 focus:ring-cyan-500/10"
+                                    />
+                                </div>
+            
+                                
+                                <div>
+                                    <label
+                                        htmlFor="X_cordintates"
+                                        className="mb-2 block text-sm font-semibold text-slate-700"
+                                    >
+                                        X Position
+                                    </label>
+            
+                                    <input
+                                        type="number"
+                                        name="x_cordinates"
+                                        
+                                        onChange={gameChange}
+                                        required
+                                        placeholder="345"
+                                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-cyan-500 focus:bg-white focus:ring-4 focus:ring-cyan-500/10"
+                                    />
+                                </div>
+                                 <div>
+                                    <label
+                                        htmlFor="y_cordinates"
+                                        className="mb-2 block text-sm font-semibold text-slate-700"
+                                    >
+                                        Y Position
+                                    </label>
+            
+                                    <input
+                                        type="number"
+                                        name="y_cordinates"
+                                        
+                                        onChange={gameChange}
+                                        required
+                                        placeholder="Enter your password"
+                                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-cyan-500 focus:bg-white focus:ring-4 focus:ring-cyan-500/10"
+                                    />
+                                </div>
+
+                                 <div>
+                                    <label
+                                        htmlFor="width"
+                                        className="mb-2 block text-sm font-semibold text-slate-700"
+                                    >
+                                        Rethabile's width
+                                    </label>
+            
+                                    <input
+                                        type="number"
+                                        name="width"
+                                        
+                                        onChange={gameChange}
+                                        required
+                                        placeholder="what is Rethabile's width"
+                                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-cyan-500 focus:bg-white focus:ring-4 focus:ring-cyan-500/10"
+                                    />
+                                </div>
+            
+                               
+            
+                                {/* Submit */}
+                                <button
+                                    type="submit"
+                                    className="w-full rounded-xl bg-cyan-700 px-6 py-3.5 font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-cyan-800 hover:shadow-md focus:outline-none focus:ring-4 focus:ring-cyan-500/20"
+                                >
+                                   Save Settings
+                                </button>
+            
+                              
+                            </form>
+
+        </div>
+
+    </div>
+)}
+                    <p className="mx-auto mt-5 max-w-3xl text-base leading-7 text-slate-500 sm:text-lg"> Search the crowd. Study the details. Find Rethabile.</p>
+
+                </div>
+            </header>
 
 
   
