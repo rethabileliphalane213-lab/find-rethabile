@@ -3,6 +3,8 @@ import Rethabile from "../picures/this-one-output.png"
 import backgroundSound from "../sound/bg-sound-01.mp3"
 import winSound from "../sound/win-song.mp3"
 import loseSound from "../sound/lose-sound.mp3"
+import   Complete from "./completeComponents";
+
 
 import { useState, useEffect,useRef } from "react";
 
@@ -199,7 +201,9 @@ if (notification.success) {
     );
 }
 
-
+if(levelData.length===0){
+    return <Complete />
+}
 
    return (
     
