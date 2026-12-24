@@ -201,7 +201,7 @@ if (notification.success) {
     );
 }
 
-if(levelData.length===0){
+if(level===3){
     return <Complete />
 }
 
