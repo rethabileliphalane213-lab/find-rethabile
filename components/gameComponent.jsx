@@ -202,19 +202,33 @@ if (notification.success) {
 }
 
 if(level===3){
-    return( 
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/95 text-white">
-            <h1 className="text-5xl font-extrabold text-green-500">
-               All Levels Complete!
+      return (
+        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#090909] text-white">
+
+            <div className="text-7xl mb-6">
+                🏆
+            </div>
+
+            <h1 className="text-5xl font-extrabold text-yellow-400">
+                ALL LEVELS COMPLETE!
             </h1>
-    
-            <p className="mt-4 text-lg text-gray-300">
-                You found Rethabile! More levels will be added Later
+
+            <p className="mt-5 text-lg text-yellow-100">
+                Congratulations! You found Rethabile!
             </p>
-    
-           
+
+            <div className="mt-8 rounded-xl border border-yellow-500/50 bg-yellow-500/10 px-8 py-4">
+                <p className="font-bold tracking-widest text-yellow-400">
+                    CHAMPION STATUS UNLOCKED
+                </p>
+            </div>
+
+            <p className="mt-8 text-sm text-gray-400">
+                More levels coming soon...
+            </p>
+
         </div>
-    )
+    );
 }
 
    return (
