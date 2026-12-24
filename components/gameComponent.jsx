@@ -178,7 +178,7 @@ setLevel(level+1)
     }catch(e){
         console.log(e)
     }
-
+ 
     console.log("X coordinate:", xPercentage);
     console.log("Y coordinate:", yPercentage);
 }
