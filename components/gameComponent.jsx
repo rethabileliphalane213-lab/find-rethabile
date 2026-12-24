@@ -27,7 +27,8 @@ function Game({data,beginGame, setBeginGame}) {
     })
 
    const levelData = data.filter(d => Number(d.level) === level)
-    
+    const gameslevels=data.map(d=>d.level)
+  const maxLevel=Math.max(...gameslevels)
  
 useEffect(() => {
     if (!notification.error && !notification.success) {
@@ -201,7 +202,7 @@ if (notification.success) {
     );
 }
 
-if(level===3){
+if(level===maxLevel){
       return (
         <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#090909] text-white">
 
