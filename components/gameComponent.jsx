@@ -3,7 +3,7 @@ import Rethabile from "../picures/this-one-output.png"
 import backgroundSound from "../sound/bg-sound-01.mp3"
 import winSound from "../sound/win-song.mp3"
 import loseSound from "../sound/lose-sound.mp3"
-import Complete from "./completeComponents.jsx";
+import Complete from "./gameComponent"
 
 
 import { useState, useEffect,useRef } from "react";
